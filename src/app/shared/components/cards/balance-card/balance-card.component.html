@@ -1,0 +1,84 @@
+<ion-card class="balance-card">
+
+  <ion-card-content>
+
+    <span class="balance-label">
+      BALANCE TOTAL
+    </span>
+
+    <h1 class="amount">
+      {{ currency() }}
+      {{ amount() | number:'1.2-2' }}
+    </h1>
+
+    <p class="conversion">
+      Disponible actualmente
+    </p>
+
+    <div class="stats-row">
+
+      <div class="stat-item">
+
+        <ion-icon
+          name="trending-up-outline"
+          class="income-icon"
+        ></ion-icon>
+
+        <span>
+          Ingresos
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            income()
+            | number:'1.0-0'
+          }}
+        </strong>
+
+      </div>
+
+      <div class="stat-item">
+
+        <ion-icon
+          name="trending-down-outline"
+          class="expense-icon"
+        ></ion-icon>
+
+        <span>
+          Gastos
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            expenses()
+            | number:'1.0-0'
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div
+      class="status"
+      [class.positive]="trend()"
+      [class.negative]="!trend()"
+    >
+
+      <div class="status-dot"></div>
+
+      <span>
+        {{
+          trend()
+          ? 'Situación financiera saludable'
+          : 'Gastos superiores a ingresos'
+        }}
+      </span>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

@@ -1,0 +1,86 @@
+<ion-card>
+
+  <ion-card-content>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+    >
+
+      <ion-item>
+
+        <ion-label
+          position="stacked"
+        >
+          Monto
+        </ion-label>
+
+        <ion-input
+          type="number"
+          formControlName="amount"
+          placeholder="0.00"
+        >
+        </ion-input>
+
+      </ion-item>
+
+      @if(
+        form.get('amount')
+          ?.invalid &&
+        form.get('amount')
+          ?.touched
+      ) {
+
+      <small class="error">
+        Ingrese un monto válido
+      </small>
+
+      }
+
+      <ion-item>
+
+        <ion-label
+          position="stacked"
+        >
+          Fecha
+        </ion-label>
+
+        <ion-input
+          type="date"
+          formControlName="date"
+        >
+        </ion-input>
+
+      </ion-item>
+
+      <ion-item>
+
+        <ion-label
+          position="stacked"
+        >
+          Nota
+        </ion-label>
+
+        <ion-textarea
+          rows="3"
+          formControlName="note"
+          placeholder="Comentario opcional"
+        >
+        </ion-textarea>
+
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        type="submit"
+      >
+
+        Registrar Aporte
+
+      </ion-button>
+
+    </form>
+
+  </ion-card-content>
+
+</ion-card>

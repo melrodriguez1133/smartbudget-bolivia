@@ -1,0 +1,100 @@
+<app-header
+  title="Reportes"
+/>
+
+<ion-content>
+
+  <div class="page-container">
+
+    <app-page-title
+      title="Reportes"
+      subtitle="Analiza la evolución de tus finanzas"
+    />
+
+    <app-report-filter
+      [selectedPeriod]="
+        selectedPeriod()
+      "
+      (periodChanged)="
+        onPeriodChanged($event)
+      "
+    />
+
+    <app-financial-summary
+      currency="Bs."
+      [totalIncome]="
+        totalIncome()
+      "
+      [totalExpenses]="
+        totalExpenses()
+      "
+      [totalSavings]="
+        totalSavings()
+      "
+      [totalDebt]="
+        totalDebt()
+      "
+    />
+
+    <app-category-chart
+      title="Gastos por Categoría"
+      [data]="
+        categoryData()
+      "
+    />
+
+    <app-monthly-chart
+      title="Evolución Mensual"
+      [data]="
+        monthlyData()
+      "
+    />
+
+  </div>
+
+</ion-content>
+
+
+<div class="bottom-nav">
+
+  <button
+    class="nav-item active"
+    routerLink="/dashboard"
+  >
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/movements"
+  >
+    <ion-icon name="swap-horizontal-outline"></ion-icon>
+    <span>Movimientos</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/commitments"
+  >
+    <ion-icon name="card-outline"></ion-icon>
+    <span>Deudas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/savings"
+  >
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Metas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/settings"
+  >
+    <ion-icon name="settings-outline"></ion-icon>
+    <span>Ajustes</span>
+  </button>
+
+</div>

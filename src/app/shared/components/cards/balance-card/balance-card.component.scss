@@ -1,0 +1,153 @@
+.balance-card {
+  margin: 0;
+
+  background: transparent;
+
+  box-shadow: none;
+
+  border: none;
+}
+
+ion-card-content {
+  padding: 0;
+}
+
+.balance-label {
+  display: block;
+
+  text-align: center;
+
+  color: #475569;
+
+  font-size: .9rem;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 18px;
+}
+
+.amount {
+  margin: 0;
+
+  text-align: center;
+
+  color: #0f172a;
+
+  font-size: 3.6rem;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.conversion {
+  margin-top: 14px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 1rem;
+}
+
+.stats-row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 16px;
+
+  margin-top: 32px;
+}
+
+.stat-item {
+  background: white;
+
+  border: 1px solid #dbe4f3;
+
+  border-radius: 20px;
+
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, .04);
+}
+
+.stat-item ion-icon {
+  font-size: 24px;
+}
+
+.stat-item span {
+  color: #64748b;
+
+  font-size: .85rem;
+}
+
+.stat-item strong {
+  color: #0f172a;
+
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.income-icon {
+  color: #16a34a;
+}
+
+.expense-icon {
+  color: #dc2626;
+}
+
+.status {
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.status.positive {
+  color: #16a34a;
+}
+
+.status.positive .status-dot {
+  background: #16a34a;
+}
+
+.status.negative {
+  color: #dc2626;
+}
+
+.status.negative .status-dot {
+  background: #dc2626;
+}
+
+@media (max-width: 576px) {
+
+  .amount {
+    font-size: 2.8rem;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}

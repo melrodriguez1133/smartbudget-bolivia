@@ -1,0 +1,69 @@
+<div class="currency-select">
+
+  <ion-item>
+
+    <ion-label
+      position="stacked"
+    >
+      {{ label() }}
+    </ion-label>
+
+    <ion-select
+      fill="outline"
+      interface="action-sheet"
+      [formControl]="control()"
+      (ionChange)="onChange($event)"
+    >
+
+      @for(
+        currency of currencies();
+        track currency
+      ) {
+
+      <ion-select-option
+        [value]="currency"
+      >
+
+        @switch(currency) {
+
+        @case('BOB') {
+        🇧🇴 Boliviano (BOB)
+        }
+
+        @case('USD') {
+        🇺🇸 Dólar (USD)
+        }
+
+        @case('EUR') {
+        🇪🇺 Euro (EUR)
+        }
+
+        }
+
+      </ion-select-option>
+
+      }
+
+    </ion-select>
+
+  </ion-item>
+
+  @if(
+    control().invalid &&
+    (
+      control().dirty ||
+      control().touched
+    )
+  ) {
+
+  <ion-text color="danger">
+
+    <small>
+      Seleccione una moneda
+    </small>
+
+  </ion-text>
+
+  }
+
+</div>

@@ -1,0 +1,124 @@
+:host {
+  display: block;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  background: white;
+
+  padding: 18px;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.transaction-item:active {
+  transform: scale(0.98);
+}
+
+.icon-container {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+}
+
+.icon-container.income {
+  background: #dcfce7;
+}
+
+.icon-container.income ion-icon {
+  color: #16a34a;
+}
+
+.icon-container.expense {
+  background: #fee2e2;
+}
+
+.icon-container.expense ion-icon {
+  color: #dc2626;
+}
+
+.content {
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.header h3 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.details {
+  margin-top: 6px;
+
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.details span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.amount {
+  font-size: 1rem;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.amount.income {
+  color: #16a34a;
+}
+
+.amount.expense {
+  color: #dc2626;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+ion-badge.income {
+  --background: #dcfce7;
+  --color: #16a34a;
+}
+
+ion-badge.expense {
+  --background: #fee2e2;
+  --color: #dc2626;
+}

@@ -1,0 +1,115 @@
+<div
+  class="goal-item"
+  (click)="onSelect()"
+>
+
+  <div
+    class="icon-container"
+    [class]="status()"
+  >
+
+    <ion-icon
+      name="trophy-outline"
+    >
+    </ion-icon>
+
+  </div>
+
+  <div class="content">
+
+    <div class="header">
+
+      <h3>
+        {{ goal().name }}
+      </h3>
+
+      @if(status() === 'completed') {
+
+      <ion-badge
+        class="completed"
+      >
+        Completada
+      </ion-badge>
+
+      }
+
+      @if(status() === 'active') {
+
+      <ion-badge
+        class="active"
+      >
+        En Progreso
+      </ion-badge>
+
+      }
+
+      @if(status() === 'started') {
+
+      <ion-badge
+        class="started"
+      >
+        Iniciada
+      </ion-badge>
+
+      }
+
+    </div>
+
+    <div class="amount-row">
+
+      <strong>
+        {{ currency() }}
+        {{
+          goal().currentAmount
+          | number:'1.0-0'
+        }}
+      </strong>
+
+      <span>
+        de
+
+        {{ currency() }}
+
+        {{
+          goal().targetAmount
+          | number:'1.0-0'
+        }}
+      </span>
+
+    </div>
+
+    <div class="progress-track">
+
+      <div
+        class="progress-fill"
+        [style.width.%]="
+          progress()
+        "
+      ></div>
+
+    </div>
+
+    <div class="footer">
+
+      <span>
+        {{
+          progress()
+        }}% completado
+      </span>
+
+      <span>
+        Restan
+
+        {{ currency() }}
+
+        {{
+          remainingAmount()
+          | number:'1.0-0'
+        }}
+      </span>
+
+    </div>
+
+  </div>
+
+</div>

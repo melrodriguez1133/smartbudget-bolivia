@@ -1,0 +1,122 @@
+<ion-card class="payments-card">
+
+  <ion-card-content>
+
+    <div class="section-header">
+
+      <h2>
+        Próximos Pagos
+      </h2>
+
+      <span>
+        {{
+          payments().length
+        }}
+        pendientes
+      </span>
+
+    </div>
+
+    @if(payments().length === 0) {
+
+    <div class="empty-state">
+
+      <ion-icon
+        name="checkmark-circle-outline"
+      >
+      </ion-icon>
+
+      <p>
+        No existen pagos próximos.
+      </p>
+
+    </div>
+
+    }
+
+    @for(
+      payment of payments();
+      track payment.id
+    ) {
+
+    <div
+      class="payment-item"
+      (click)="
+        selectPayment(payment)
+      "
+    >
+
+      <div
+        class="payment-icon"
+        [class]="
+          getTypeClass(
+            payment.type
+          )
+        "
+      >
+
+        <ion-icon
+          [name]="
+            getIcon(
+              payment.type
+            )
+          "
+        >
+        </ion-icon>
+
+      </div>
+
+      <div class="payment-info">
+
+        <h3>
+          {{
+            payment.description
+          }}
+        </h3>
+
+        <div class="payment-meta">
+
+          <ion-badge
+            [class]="
+              getTypeClass(
+                payment.type
+              )
+            "
+          >
+
+            {{
+              getTypeLabel(
+                payment.type
+              )
+            }}
+
+          </ion-badge>
+
+          <span>
+            {{
+              payment.dueDate
+            }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="payment-amount">
+
+        {{ currency() }}
+
+        {{
+          payment.amount
+          | number:'1.0-0'
+        }}
+
+      </div>
+
+    </div>
+
+    }
+
+  </ion-card-content>
+
+</ion-card>

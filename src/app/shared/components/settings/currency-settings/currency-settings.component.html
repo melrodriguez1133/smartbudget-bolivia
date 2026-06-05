@@ -1,0 +1,75 @@
+<ion-card>
+
+  <ion-card-content>
+
+    <div class="header">
+
+      <div
+        class="icon-container"
+      >
+
+        <ion-icon
+          name="cash-outline"
+        >
+        </ion-icon>
+
+      </div>
+
+      <div>
+
+        <h2>
+          Moneda Principal
+        </h2>
+
+        <p>
+          Selecciona la moneda
+          utilizada en la aplicación.
+        </p>
+
+      </div>
+
+    </div>
+
+    <ion-item>
+
+      <ion-label>
+        Moneda Base
+      </ion-label>
+
+      <ion-select
+        interface="action-sheet"
+        [value]="
+          selectedCurrency()
+        "
+        (ionChange)="
+          onCurrencyChange(
+            $event
+          )
+        "
+      >
+
+        <ion-select-option
+          value="BOB"
+        >
+          🇧🇴 Boliviano (BOB)
+        </ion-select-option>
+
+        <ion-select-option
+          value="USD"
+        >
+          🇺🇸 Dólar (USD)
+        </ion-select-option>
+
+        <ion-select-option
+          value="EUR"
+        >
+          🇪🇺 Euro (EUR)
+        </ion-select-option>
+
+      </ion-select>
+
+    </ion-item>
+
+  </ion-card-content>
+
+</ion-card>

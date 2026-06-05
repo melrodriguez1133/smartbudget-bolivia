@@ -1,0 +1,71 @@
+<div
+  class="commitment-item"
+  (click)="onSelect()"
+>
+
+  <div
+    class="icon-container"
+    [class]="badgeClass()"
+  >
+
+    <ion-icon
+      [name]="icon()"
+    >
+    </ion-icon>
+
+  </div>
+
+  <div class="content">
+
+    <div class="title-row">
+
+      <h3>
+        {{
+          commitment().title
+        }}
+      </h3>
+
+      <ion-badge
+        [class]="badgeClass()"
+      >
+        {{
+          badgeText()
+        }}
+      </ion-badge>
+
+    </div>
+
+    @if(
+      commitment().description
+    ){
+
+    <p>
+      {{
+        commitment()
+          .description
+      }}
+    </p>
+
+    }
+
+    <span class="due-date">
+      Vence:
+      {{
+        commitment().dueDate
+      }}
+    </span>
+
+  </div>
+
+  <div class="amount">
+
+    {{ currency() }}
+
+    {{
+      commitment().amount
+      | number:'1.0-0'
+    }}
+
+  </div>
+
+</div>

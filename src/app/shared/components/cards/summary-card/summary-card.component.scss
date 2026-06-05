@@ -1,0 +1,91 @@
+.summary-card {
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+}
+
+ion-card-content {
+  padding: 20px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper ion-icon {
+  font-size: 28px;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.amount {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.primary .icon-wrapper {
+  background: #dbeafe;
+}
+
+.primary .icon-wrapper ion-icon {
+  color: #2563eb;
+}
+
+.success .icon-wrapper {
+  background: #dcfce7;
+}
+
+.success .icon-wrapper ion-icon {
+  color: #16a34a;
+}
+
+.warning .icon-wrapper {
+  background: #fef3c7;
+}
+
+.warning .icon-wrapper ion-icon {
+  color: #d97706;
+}
+
+.danger .icon-wrapper {
+  background: #fee2e2;
+}
+
+.danger .icon-wrapper ion-icon {
+  color: #dc2626;
+}

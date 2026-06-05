@@ -1,0 +1,107 @@
+:host {
+  display: block;
+}
+
+.page-container {
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.metrics-grid {
+  display: grid;
+
+  gap: 16px;
+}
+
+ion-segment {
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 4px;
+}
+
+app-transaction-item {
+  display: block;
+
+  margin-bottom: 12px;
+}
+.bottom-nav {
+  position: fixed;
+
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+
+  height: 78px;
+
+  background: #dbeafe;
+
+  border-radius: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  box-shadow:
+    0 10px 30px
+    rgba(15, 23, 42, 0.08);
+
+  z-index: 1000;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  min-width: 60px;
+
+  color: #475569;
+
+  transition: .2s ease;
+}
+
+.nav-item ion-icon {
+  font-size: 22px;
+}
+
+.nav-item span {
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.nav-item.active {
+  background: #6ee7b7;
+
+  border-radius: 999px;
+
+  padding: 10px 18px;
+
+  color: #065f46;
+}
+
+.nav-item.active ion-icon {
+  color: #065f46;
+}
+
+.nav-item.active span {
+  color: #065f46;
+}
+@media (min-width: 768px) {
+  .metrics-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}

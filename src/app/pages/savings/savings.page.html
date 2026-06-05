@@ -1,0 +1,126 @@
+<app-header
+  title="Ahorros"
+/>
+
+<ion-content>
+
+  <div class="page-container">
+
+    <app-page-title
+      title="Metas de Ahorro"
+      subtitle="Construye tu futuro financiero"
+    />
+
+    @if(goals().length > 0) {
+
+      <div class="goals-grid">
+
+        @for(
+          goal of goals();
+          track goal.id
+        ) {
+
+          <app-savings-goal-card
+            [goal]="goal"
+            currency="Bs."
+            (details)="
+              viewGoalDetails(
+                $event
+              )
+            "
+            (contribute)="
+              openGoal(
+                $event
+              )
+            "
+          />
+
+        }
+
+      </div>
+
+      @if(selectedGoal()) {
+
+        <app-goal-progress
+          [goal]="
+            selectedGoal()!
+          "
+          currency="Bs."
+        />
+
+        <app-goal-item
+          [goal]="
+            selectedGoal()!
+          "
+          currency="Bs."
+        />
+
+        <app-savings-contribution-form
+  [goalId]="selectedGoal()?.id ?? ''"
+  (saved)="addContribution($event)">
+</app-savings-contribution-form>
+
+      }
+
+    } @else {
+
+      <app-empty-state
+        title="No existen metas"
+        message="Comienza creando tu primera meta de ahorro."
+        buttonText="Nueva Meta"
+        icon="wallet-outline"
+        (action)="
+          createGoal()
+        "
+      />
+
+    }
+
+  </div>
+
+</ion-content>
+
+
+<div class="bottom-nav">
+
+  <button
+    class="nav-item active"
+    routerLink="/dashboard"
+  >
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/movements"
+  >
+    <ion-icon name="swap-horizontal-outline"></ion-icon>
+    <span>Movimientos</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/commitments"
+  >
+    <ion-icon name="card-outline"></ion-icon>
+    <span>Deudas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/savings"
+  >
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Metas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/settings"
+  >
+    <ion-icon name="settings-outline"></ion-icon>
+    <span>Ajustes</span>
+  </button>
+
+</div>

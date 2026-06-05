@@ -1,0 +1,119 @@
+.installment-card {
+  margin: 0;
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-container {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 16px;
+
+  background: #e0e7ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+  color: #4f46e5;
+}
+
+.installment-info {
+  flex: 1;
+}
+
+.installment-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.installment-info span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.amount-section {
+  margin-top: 20px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.amount-section span {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.amount-section strong {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.progress-header span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.progress-header strong {
+  color: #0f172a;
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+}
+
+.progress-footer {
+  margin-top: 10px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+ion-badge.success {
+  --background: #dcfce7;
+  --color: #16a34a;
+}
+
+ion-badge.warning {
+  --background: #fef3c7;
+  --color: #d97706;
+}

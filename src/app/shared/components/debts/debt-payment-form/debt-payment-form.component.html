@@ -1,0 +1,116 @@
+<ion-card class="debt-card">
+
+  <ion-card-content>
+
+    <div class="card-header">
+
+      <div class="icon-container">
+
+        <ion-icon
+          name="card-outline"
+        >
+        </ion-icon>
+
+      </div>
+
+      <div class="debt-info">
+
+        <h3>
+          {{ debt().creditor }}
+        </h3>
+
+        <span>
+          {{ debt().description }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="amount-grid">
+
+      <div>
+
+        <span>
+          Monto Inicial
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            debt().originalAmount
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+      <div>
+
+        <span>
+          Pendiente
+        </span>
+
+        <strong class="danger">
+          {{ currency() }}
+          {{
+            debt().pendingAmount
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div class="progress-section">
+
+      <div
+        class="progress-header"
+      >
+
+        <span>
+          Pagado
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            paidAmount()
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+      <div
+        class="progress-track"
+      >
+
+        <div
+          class="progress-fill"
+          [style.width.%]="
+            progressPercentage()
+          "
+        ></div>
+
+      </div>
+
+      <div
+        class="progress-footer"
+      >
+
+        <span>
+          {{
+            progressPercentage()
+          }}%
+          completado
+        </span>
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

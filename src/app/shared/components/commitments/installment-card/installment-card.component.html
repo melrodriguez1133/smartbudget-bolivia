@@ -1,0 +1,141 @@
+<ion-card class="installment-card">
+
+  <ion-card-content>
+
+    <div class="card-header">
+
+      <div class="icon-container">
+
+        <ion-icon
+          name="card-outline"
+        >
+        </ion-icon>
+
+      </div>
+
+      <div class="installment-info">
+
+        <h3>
+          {{
+            installment().description
+          }}
+        </h3>
+
+        <span>
+          Pago en cuotas
+        </span>
+
+      </div>
+
+      @if(completed()) {
+
+      <ion-badge
+        class="success"
+      >
+        Completado
+      </ion-badge>
+
+      } @else {
+
+      <ion-badge
+        class="warning"
+      >
+        Activo
+      </ion-badge>
+
+      }
+
+    </div>
+
+    <div class="amount-section">
+
+      <div>
+
+        <span>
+          Cuota mensual
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            installment()
+              .amountPerMonth
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+      <div>
+
+        <span>
+          Restante
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            remainingAmount()
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div class="progress-section">
+
+      <div
+        class="progress-header"
+      >
+
+        <span>
+          Progreso
+        </span>
+
+        <strong>
+          {{
+            installment()
+              .paidMonths
+          }}
+          /
+          {{
+            installment()
+              .totalMonths
+          }}
+        </strong>
+
+      </div>
+
+      <ion-progress-bar
+        color="success"
+        [value]="progress()"
+      >
+      </ion-progress-bar>
+
+      <div
+        class="progress-footer"
+      >
+
+        <span>
+          {{
+            progressPercentage()
+          }}%
+          completado
+        </span>
+
+        <span>
+          {{
+            remainingMonths()
+          }}
+          cuotas restantes
+        </span>
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

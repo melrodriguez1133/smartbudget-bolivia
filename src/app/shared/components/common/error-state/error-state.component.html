@@ -1,0 +1,38 @@
+<div class="error-state">
+
+  <div class="icon-wrapper">
+
+    <ion-icon
+      name="alert-circle-outline"
+    >
+    </ion-icon>
+
+  </div>
+
+  <h2>
+    {{ title() }}
+  </h2>
+
+  <p>
+    {{ message() }}
+  </p>
+
+  @if(showAction()) {
+
+  <ion-button
+    (click)="onRetry()"
+  >
+
+    <ion-icon
+      slot="start"
+      name="refresh-outline"
+    >
+    </ion-icon>
+
+    {{ buttonText() }}
+
+  </ion-button>
+
+  }
+
+</div>

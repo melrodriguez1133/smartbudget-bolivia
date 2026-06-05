@@ -1,0 +1,127 @@
+<ion-card class="summary-card">
+
+  <ion-card-content>
+
+    <div class="header">
+
+      <div>
+
+        <span class="label">
+          Resumen de Deudas
+        </span>
+
+        <h2>
+          {{ currency() }}
+          {{
+            pendingDebt()
+            | number:'1.0-0'
+          }}
+        </h2>
+
+      </div>
+
+      <div class="icon-wrapper">
+
+        <ion-icon
+          name="card-outline"
+        >
+        </ion-icon>
+
+      </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-item">
+
+        <div class="stat-icon paid">
+
+          <ion-icon
+            name="checkmark-circle-outline"
+          >
+          </ion-icon>
+
+        </div>
+
+        <div>
+
+          <span>
+            Pagado
+          </span>
+
+          <strong>
+            {{ currency() }}
+            {{
+              paidDebt()
+              | number:'1.0-0'
+            }}
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="stat-item">
+
+        <div class="stat-icon pending">
+
+          <ion-icon
+            name="alert-circle-outline"
+          >
+          </ion-icon>
+
+        </div>
+
+        <div>
+
+          <span>
+            Pendiente
+          </span>
+
+          <strong>
+            {{ currency() }}
+            {{
+              pendingDebt()
+              | number:'1.0-0'
+            }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="progress-section">
+
+      <div class="progress-header">
+
+        <span>
+          Progreso de pago
+        </span>
+
+        <strong>
+          {{
+            progressPercentage()
+          }}%
+        </strong>
+
+      </div>
+
+      <div class="progress-track">
+
+        <div
+          class="progress-fill"
+          [style.width.%]="
+            progressPercentage()
+          "
+        ></div>
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

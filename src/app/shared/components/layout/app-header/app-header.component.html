@@ -1,0 +1,66 @@
+<ion-header
+  class="ion-no-border"
+>
+
+  <ion-toolbar>
+
+    @if(showBackButton()) {
+
+    <ion-buttons slot="start">
+
+      <ion-button
+        (click)="onBack()"
+      >
+
+        <ion-icon
+          name="arrow-back-outline"
+        >
+        </ion-icon>
+
+      </ion-button>
+
+    </ion-buttons>
+
+    }
+
+    <ion-title>
+      {{ title() }}
+    </ion-title>
+
+    <ion-buttons slot="end">
+
+      @if(showNotifications()) {
+
+      <ion-button
+        (click)="onNotifications()"
+      >
+
+        <ion-icon
+          name="notifications-outline"
+        >
+        </ion-icon>
+
+      </ion-button>
+
+      }
+
+      @if(showSettings()) {
+
+      <ion-button
+        (click)="onSettings()"
+      >
+
+        <ion-icon
+          name="settings-outline"
+        >
+        </ion-icon>
+
+      </ion-button>
+
+      }
+
+    </ion-buttons>
+
+  </ion-toolbar>
+
+</ion-header>

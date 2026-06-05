@@ -1,0 +1,99 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.overlay {
+  width: 100%;
+  height: 100%;
+
+  background: rgba(
+    15,
+    23,
+    42,
+    0.55
+  );
+
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 420px;
+
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 24px 48px
+    rgba(15, 23, 42, 0.15);
+}
+
+.dialog-header {
+  text-align: center;
+}
+
+.dialog-icon {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: #dbeafe;
+
+  color: #2563eb;
+
+  font-size: 2rem;
+  font-weight: 800;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-icon.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.dialog-header h2 {
+  margin: 0;
+
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.dialog-header p {
+  margin-top: 12px;
+
+  color: #64748b;
+
+  line-height: 1.6;
+}
+
+.dialog-actions {
+  margin-top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ion-button {
+  height: 50px;
+  --border-radius: 14px;
+}

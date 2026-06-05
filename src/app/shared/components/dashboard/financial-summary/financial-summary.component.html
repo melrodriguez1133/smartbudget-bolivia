@@ -1,0 +1,147 @@
+<div class="summary-container">
+
+  <div class="hero-card">
+
+    <span class="hero-label">
+      BALANCE DISPONIBLE
+    </span>
+
+    <h1>
+      {{ currency() }}
+      {{
+        availableBalance()
+        | number:'1.0-0'
+      }}
+    </h1>
+
+    <div class="hero-footer">
+
+      <div>
+        <small>Ingresos</small>
+
+        <strong>
+          {{ currency() }}
+          {{
+            totalIncome()
+            | number:'1.0-0'
+          }}
+        </strong>
+      </div>
+
+      <div>
+        <small>Gastos</small>
+
+        <strong>
+          {{ currency() }}
+          {{
+            totalExpenses()
+            | number:'1.0-0'
+          }}
+        </strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="metrics-grid">
+
+    <div class="metric-card">
+
+      <div
+        class="metric-icon success"
+      >
+        <ion-icon
+          name="trending-up-outline"
+        />
+      </div>
+
+      <span>
+        Ingresos
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          totalIncome()
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+    <div class="metric-card">
+
+      <div
+        class="metric-icon danger"
+      >
+        <ion-icon
+          name="trending-down-outline"
+        />
+      </div>
+
+      <span>
+        Gastos
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          totalExpenses()
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+    <div class="metric-card">
+
+      <div
+        class="metric-icon primary"
+      >
+        <ion-icon
+          name="wallet-outline"
+        />
+      </div>
+
+      <span>
+        Ahorros
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          totalSavings()
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+    <div class="metric-card">
+
+      <div
+        class="metric-icon warning"
+      >
+        <ion-icon
+          name="card-outline"
+        />
+      </div>
+
+      <span>
+        Deudas
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          totalDebt()
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 48px 24px;
+}
+
+.loading-state.fullscreen {
+  min-height: 100vh;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.spinner-wrapper {
+  width: 88px;
+  height: 88px;
+
+  border-radius: 50%;
+
+  background: #dbeafe;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 20px;
+}
+
+ion-spinner {
+  width: 42px;
+  height: 42px;
+
+  color: #2563eb;
+}
+
+h2 {
+  margin: 0;
+
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+p {
+  margin-top: 12px;
+
+  max-width: 320px;
+
+  color: #64748b;
+
+  line-height: 1.6;
+}

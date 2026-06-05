@@ -1,0 +1,27 @@
+<div
+  class="loading-state"
+  [class.fullscreen]="fullscreen()"
+>
+
+  <div class="loading-container">
+
+    <div class="spinner-wrapper">
+
+      <ion-spinner
+        name="crescent"
+      >
+      </ion-spinner>
+
+    </div>
+
+    <h2>
+      {{ title() }}
+    </h2>
+
+    <p>
+      {{ message() }}
+    </p>
+
+  </div>
+
+</div>

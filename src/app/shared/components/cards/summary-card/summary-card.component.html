@@ -1,0 +1,46 @@
+<ion-card
+  class="summary-card"
+  [class.primary]="variant() === 'primary'"
+  [class.success]="variant() === 'success'"
+  [class.warning]="variant() === 'warning'"
+  [class.danger]="variant() === 'danger'"
+>
+
+  <ion-card-content>
+
+    <div class="card-top">
+
+      <div class="icon-wrapper">
+
+        <ion-icon
+          [name]="icon()"
+        >
+        </ion-icon>
+
+      </div>
+
+      <div class="content">
+
+        <span class="title">
+          {{ title() }}
+        </span>
+
+        <h2 class="amount">
+          {{ formattedAmount() }}
+        </h2>
+
+        @if(subtitle()) {
+
+        <p class="subtitle">
+          {{ subtitle() }}
+        </p>
+
+        }
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

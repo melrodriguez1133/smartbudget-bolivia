@@ -1,0 +1,83 @@
+<p>
+  date-input works!
+</p>
+<div class="date-input">
+
+  <ion-item
+    button
+    detail="true"
+    (click)="openModal()"
+  >
+
+    <ion-label
+      position="stacked"
+    >
+      {{ label() }}
+    </ion-label>
+
+    <div class="date-value">
+
+      {{ formatDate() }}
+
+    </div>
+
+  </ion-item>
+
+  @if(
+    control().invalid &&
+    (
+      control().dirty ||
+      control().touched
+    )
+  ) {
+
+  <ion-text color="danger">
+
+    <small>
+      La fecha es obligatoria
+    </small>
+
+  </ion-text>
+
+  }
+
+  <ion-modal
+    [isOpen]="isOpen"
+    (didDismiss)="closeModal()"
+  >
+
+    <ng-template>
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <h2>
+            Seleccionar fecha
+          </h2>
+
+          <ion-button
+            fill="clear"
+            (click)="closeModal()"
+          >
+            Cerrar
+          </ion-button>
+
+        </div>
+
+        <ion-datetime
+          presentation="date"
+          [value]="control().value"
+          (ionChange)="
+            onDateChange($event)
+          "
+        >
+        </ion-datetime>
+
+      </div>
+
+    </ng-template>
+
+  </ion-modal>
+
+</div>

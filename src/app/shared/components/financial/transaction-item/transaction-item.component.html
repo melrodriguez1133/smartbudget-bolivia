@@ -1,0 +1,86 @@
+<div
+  class="transaction-item"
+  (click)="onSelect()"
+>
+
+  <div
+    class="icon-container"
+    [class]="amountClass()"
+  >
+
+    <ion-icon
+      [name]="icon()"
+    >
+    </ion-icon>
+
+  </div>
+
+  <div class="content">
+
+    <div class="header">
+
+      <h3>
+        {{
+          transaction().description
+        }}
+      </h3>
+
+      <ion-badge
+        [class]="amountClass()"
+      >
+        {{
+          badgeText()
+        }}
+      </ion-badge>
+
+    </div>
+
+    <div class="details">
+
+      @if(transaction().category){
+
+      <span>
+        {{
+          transaction().category
+        }}
+      </span>
+
+      }
+
+      <span>
+        {{
+          transaction().date
+        }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <div
+    class="amount"
+    [class]="amountClass()"
+  >
+
+    @if(type() === 'income') {
+
+    +
+
+    }
+
+    @if(type() === 'expense') {
+
+    -
+
+    }
+
+    {{ currency() }}
+
+    {{
+      transaction().amount
+      | number:'1.0-0'
+    }}
+
+  </div>
+
+</div>

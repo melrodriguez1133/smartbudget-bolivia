@@ -1,0 +1,92 @@
+<ion-card class="filter-card">
+
+  <ion-card-content>
+
+    <div class="header">
+
+      <div class="title">
+
+        <ion-icon
+          name="funnel-outline"
+        >
+        </ion-icon>
+
+        <span>
+          Período
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="chips-container">
+
+      <ion-chip
+        [class.active]="
+          activePeriod() ===
+          'month'
+        "
+        (click)="
+          selectPeriod(
+            'month'
+          )
+        "
+      >
+        <ion-label>
+          Mes
+        </ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [class.active]="
+          activePeriod() ===
+          'quarter'
+        "
+        (click)="
+          selectPeriod(
+            'quarter'
+          )
+        "
+      >
+        <ion-label>
+          Trimestre
+        </ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [class.active]="
+          activePeriod() ===
+          'year'
+        "
+        (click)="
+          selectPeriod(
+            'year'
+          )
+        "
+      >
+        <ion-label>
+          Año
+        </ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [class.active]="
+          activePeriod() ===
+          'all'
+        "
+        (click)="
+          selectPeriod(
+            'all'
+          )
+        "
+      >
+        <ion-label>
+          Todo
+        </ion-label>
+      </ion-chip>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

@@ -1,0 +1,105 @@
+<div class="goal-progress">
+
+  <div class="header">
+
+    <div>
+
+      <span class="label">
+        Progreso de la Meta
+      </span>
+
+      <h3>
+        {{ progress() }}%
+      </h3>
+
+    </div>
+
+    <div
+      class="status"
+      [class.completed]="
+        completed()
+      "
+    >
+
+      @if(completed()) {
+
+      Meta Alcanzada
+
+      } @else {
+
+      En Progreso
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="amount-section">
+
+    <div>
+
+      <span>
+        Ahorrado
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          goal().currentAmount
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+    <div>
+
+      <span>
+        Objetivo
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          goal().targetAmount
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+  </div>
+
+  <div class="progress-track">
+
+    <div
+      class="progress-fill"
+      [style.width.%]="
+        progress()
+      "
+    ></div>
+
+  </div>
+
+  <div class="footer">
+
+    <span>
+      {{ progress() }}%
+      completado
+    </span>
+
+    <span>
+      Restan
+
+      {{ currency() }}
+
+      {{
+        remainingAmount()
+        | number:'1.0-0'
+      }}
+    </span>
+
+  </div>
+
+</div>

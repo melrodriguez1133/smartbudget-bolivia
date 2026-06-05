@@ -1,0 +1,127 @@
+:host {
+  display: block;
+}
+
+.commitment-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px;
+
+  background: white;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.commitment-item:active {
+  transform: scale(0.98);
+}
+
+.icon-container {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+}
+
+.icon-container.primary {
+  background: #dbeafe;
+}
+
+.icon-container.primary ion-icon {
+  color: #2563eb;
+}
+
+.icon-container.warning {
+  background: #fef3c7;
+}
+
+.icon-container.warning ion-icon {
+  color: #d97706;
+}
+
+.icon-container.danger {
+  background: #fee2e2;
+}
+
+.icon-container.danger ion-icon {
+  color: #dc2626;
+}
+
+.content {
+  flex: 1;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title-row h3 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.content p {
+  margin: 6px 0;
+
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.due-date {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.amount {
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+
+  white-space: nowrap;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+ion-badge.primary {
+  --background: #dbeafe;
+  --color: #2563eb;
+}
+
+ion-badge.warning {
+  --background: #fef3c7;
+  --color: #d97706;
+}
+
+ion-badge.danger {
+  --background: #fee2e2;
+  --color: #dc2626;
+}

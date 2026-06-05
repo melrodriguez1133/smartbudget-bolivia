@@ -1,0 +1,52 @@
+<div class="amount-input">
+
+  <ion-item>
+
+    <ion-label
+      position="stacked"
+    >
+      {{ label() }}
+    </ion-label>
+
+    <ion-input
+      type="number"
+      inputmode="decimal"
+      fill="outline"
+      [formControl]="control()"
+      [placeholder]="
+        placeholder()
+      "
+      (ionInput)="onInput($event)"
+    >
+      <div slot="start">
+        {{ currency() }}
+      </div>
+    </ion-input>
+
+  </ion-item>
+
+  @if(hasError()) {
+
+  <ion-text color="danger">
+
+    <small>
+
+      @if(
+        control().errors?.['required']
+      ) {
+      El monto es obligatorio
+      }
+
+      @if(
+        control().errors?.['min']
+      ) {
+      El monto debe ser mayor a cero
+      }
+
+    </small>
+
+  </ion-text>
+
+  }
+
+</div>

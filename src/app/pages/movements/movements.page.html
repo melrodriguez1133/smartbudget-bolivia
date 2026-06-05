@@ -1,0 +1,245 @@
+<app-header
+  title="Movimientos"
+/>
+
+<ion-content>
+
+  <div class="page-container">
+
+    <app-page-title
+      title="Movimientos"
+      subtitle="Gestiona ingresos y gastos"
+    />
+
+    <div class="metrics-grid">
+
+      <app-metric-card
+        title="Ingresos"
+        icon="trending-up-outline"
+        variant="success"
+        currency="Bs."
+        [value]="
+          totalIncome()
+        "
+      />
+
+      <app-metric-card
+        title="Gastos"
+        icon="trending-down-outline"
+        variant="danger"
+        currency="Bs."
+        [value]="
+          totalExpense()
+        "
+      />
+
+    </div>
+
+    <ion-segment
+      value="all"
+      (ionChange)="
+        changeTab($event)
+      "
+    >
+
+      <ion-segment-button
+        value="all"
+      >
+        <ion-label>
+          Todos
+        </ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button
+        value="income"
+      >
+        <ion-label>
+          Ingresos
+        </ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button
+        value="expense"
+      >
+        <ion-label>
+          Gastos
+        </ion-label>
+      </ion-segment-button>
+
+    </ion-segment>
+
+    @if(
+      selectedTab() ===
+      'all'
+    ) {
+
+      @for(
+        income of incomes();
+        track income.id
+      ) {
+
+        <app-transaction-item
+          type="income"
+          currency="Bs."
+          [transaction]="income"
+          (selected)="
+            editIncome($event)
+          "
+        />
+
+      }
+
+      @for(
+        expense of expenses();
+        track expense.id
+      ) {
+
+        <app-transaction-item
+          type="expense"
+          currency="Bs."
+          [transaction]="expense"
+          (selected)="
+            editExpense($event)
+          "
+        />
+
+      }
+
+    }
+
+    @if(
+      selectedTab() ===
+      'income'
+    ) {
+
+      @for(
+        income of incomes();
+        track income.id
+      ) {
+<app-transaction-item
+  [transaction]="income"
+  type="income"
+  (selected)="editIncome($event)">
+</app-transaction-item>
+      }
+
+    }
+
+    @if(
+      selectedTab() ===
+      'expense'
+    ) {
+
+      @for(
+        expense of expenses();
+        track expense.id
+      ) {
+
+        <app-transaction-item
+          type="expense"
+          currency="Bs."
+          [transaction]="expense"
+          (selected)="
+            editExpense($event)
+          "
+        />
+
+      }
+
+    }
+
+    @if(
+      incomes().length === 0 &&
+      expenses().length === 0
+    ) {
+
+      <app-empty-state
+        title="No existen movimientos"
+        message="Comienza registrando tu primer ingreso o gasto."
+        buttonText="Nuevo Movimiento"
+        icon="wallet-outline"
+        (action)="
+          createMovement()
+        "
+      />
+
+    }
+
+  </div>
+
+</ion-content>
+
+
+<div class="bottom-nav">
+
+  <button
+    class="nav-item"
+    routerLink="/dashboard"
+    routerLinkActive="active"
+  >
+    <ion-icon
+      name="home-outline"
+    ></ion-icon>
+
+    <span>
+      Inicio
+    </span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/movements"
+    routerLinkActive="active"
+  >
+    <ion-icon
+      name="swap-horizontal-outline"
+    ></ion-icon>
+
+    <span>
+      Movimientos
+    </span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/commitments"
+    routerLinkActive="active"
+  >
+    <ion-icon
+      name="card-outline"
+    ></ion-icon>
+
+    <span>
+      Deudas
+    </span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/savings"
+    routerLinkActive="active"
+  >
+    <ion-icon
+      name="wallet-outline"
+    ></ion-icon>
+
+    <span>
+      Metas
+    </span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/settings"
+    routerLinkActive="active"
+  >
+    <ion-icon
+      name="settings-outline"
+    ></ion-icon>
+
+    <span>
+      Ajustes
+    </span>
+  </button>
+
+</div>

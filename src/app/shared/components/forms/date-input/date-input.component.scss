@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.date-input {
+  width: 100%;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
+}
+
+ion-label {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.date-value {
+  width: 100%;
+
+  padding: 16px;
+
+  border: 1px solid
+    var(--ion-color-light-shade);
+
+  border-radius: 16px;
+
+  color: #0f172a;
+  font-weight: 600;
+
+  background: white;
+}
+
+small {
+  display: block;
+  margin-top: 6px;
+  margin-left: 4px;
+}
+
+.modal-content {
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}

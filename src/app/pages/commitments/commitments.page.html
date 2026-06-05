@@ -1,0 +1,161 @@
+<app-header
+  title="Compromisos"
+/>
+
+<ion-content>
+
+  <div class="page-container">
+
+    <app-page-title
+      title="Compromisos"
+      subtitle="Gestiona gastos fijos, cuotas y deudas"
+    />
+
+    <app-debt-summary-card
+      currency="Bs."
+      [totalDebt]="totalDebt()"
+      [pendingDebt]="pendingDebt()"
+    />
+
+    <section>
+
+      <div class="section-header">
+        <h2>Deudas</h2>
+      </div>
+
+      @if(debts().length > 0) {
+
+        @for(
+          debt of debts();
+          track debt.id
+        ) {
+
+          <app-debt-item
+            [debt]="debt"
+            currency="Bs."
+            (selected)="openDebt($event)"
+          />
+
+        }
+
+      } @else {
+
+        <app-empty-state
+          title="Sin deudas"
+          message="No existen deudas registradas."
+          [showAction]="false"
+        />
+
+      }
+
+    </section>
+
+    <section>
+
+      <div class="section-header">
+        <h2>Gastos Fijos</h2>
+      </div>
+
+      @if(fixedExpenses().length > 0) {
+
+        @for(
+          expense of fixedExpenses();
+          track expense.id
+        ) {
+
+         <app-fixed-expense-card
+  [fixedExpense]="expense"
+/>
+
+        }
+
+      } @else {
+
+        <app-empty-state
+          title="Sin gastos fijos"
+          message="No existen gastos fijos registrados."
+          [showAction]="false"
+        />
+
+      }
+
+    </section>
+
+    <section>
+
+      <div class="section-header">
+        <h2>Cuotas</h2>
+      </div>
+
+      @if(installments().length > 0) {
+
+        @for(
+          installment of installments();
+          track installment.id
+        ) {
+
+          <app-installment-card
+            [installment]="installment"
+          />
+
+        }
+
+      } @else {
+
+        <app-empty-state
+          title="Sin cuotas"
+          message="No existen cuotas registradas."
+          [showAction]="false"
+        />
+
+      }
+
+    </section>
+
+  </div>
+
+</ion-content>
+
+<div class="bottom-nav">
+
+  <button
+    class="nav-item active"
+    routerLink="/dashboard"
+  >
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/movements"
+  >
+    <ion-icon name="swap-horizontal-outline"></ion-icon>
+    <span>Movimientos</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/commitments"
+  >
+    <ion-icon name="card-outline"></ion-icon>
+    <span>Deudas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/savings"
+  >
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Metas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/settings"
+  >
+    <ion-icon name="settings-outline"></ion-icon>
+    <span>Ajustes</span>
+  </button>
+
+</div>

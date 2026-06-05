@@ -1,0 +1,157 @@
+:host {
+  display: block;
+}
+
+.goal-item {
+  display: flex;
+  gap: 14px;
+
+  background: white;
+
+  padding: 18px;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.goal-item:active {
+  transform: scale(0.98);
+}
+
+.icon-container {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+}
+
+.icon-container.started {
+  background: #dbeafe;
+}
+
+.icon-container.started ion-icon {
+  color: #2563eb;
+}
+
+.icon-container.active {
+  background: #fef3c7;
+}
+
+.icon-container.active ion-icon {
+  color: #d97706;
+}
+
+.icon-container.completed {
+  background: #dcfce7;
+}
+
+.icon-container.completed ion-icon {
+  color: #16a34a;
+}
+
+.content {
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.header h3 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+.amount-row strong {
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.amount-row span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.progress-track {
+  margin-top: 14px;
+
+  height: 8px;
+
+  background: #e2e8f0;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+
+  background: #10b981;
+
+  border-radius: 999px;
+}
+
+.footer {
+  margin-top: 10px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+ion-badge.started {
+  --background: #dbeafe;
+  --color: #2563eb;
+}
+
+ion-badge.active {
+  --background: #fef3c7;
+  --color: #d97706;
+}
+
+ion-badge.completed {
+  --background: #dcfce7;
+  --color: #16a34a;
+}

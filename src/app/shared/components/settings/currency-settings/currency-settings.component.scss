@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+ion-card {
+  margin: 0;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+}
+
+.header {
+  display: flex;
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.icon-container {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 18px;
+
+  background: #dbeafe;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+  color: #2563eb;
+}
+
+h2 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-select {
+  width: 100%;
+}

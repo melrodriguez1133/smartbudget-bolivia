@@ -1,0 +1,148 @@
+<ion-card class="goal-card">
+
+  <ion-card-content>
+
+    <div class="header">
+
+      <div
+        class="icon-container"
+      >
+
+        <ion-icon
+          name="trophy-outline"
+        >
+        </ion-icon>
+
+      </div>
+
+      <div class="goal-info">
+
+        <h3>
+          {{ goal().name }}
+        </h3>
+
+        <span>
+
+          @if(completed()) {
+
+          Meta alcanzada
+
+          } @else {
+
+          Meta de ahorro
+
+          }
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="amount-section">
+
+      <div>
+
+        <span>
+          Ahorrado
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            goal().currentAmount
+            | number:'1.0-0'
+          }}
+        </strong>
+
+      </div>
+
+      <div>
+
+        <span>
+          Objetivo
+        </span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            goal().targetAmount
+            | number:'1.0-0'
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div class="progress-section">
+
+      <div
+        class="progress-header"
+      >
+
+        <span>
+          Progreso
+        </span>
+
+        <strong>
+          {{ progress() }}%
+        </strong>
+
+      </div>
+
+      <div
+        class="progress-track"
+      >
+
+        <div
+          class="progress-fill"
+          [style.width.%]="
+            progress()
+          "
+        ></div>
+
+      </div>
+
+    </div>
+
+    <div class="remaining">
+
+      <span>
+        Restante
+      </span>
+
+      <strong>
+        {{ currency() }}
+        {{
+          remaining()
+          | number:'1.0-0'
+        }}
+      </strong>
+
+    </div>
+
+    <div class="actions">
+
+      <ion-button
+        fill="outline"
+        (click)="onDetails()"
+      >
+        Detalles
+      </ion-button>
+
+      @if(!completed()) {
+
+      <ion-button
+        (click)="onContribute()"
+      >
+        Aportar
+      </ion-button>
+
+      }
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

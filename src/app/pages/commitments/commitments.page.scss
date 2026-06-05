@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.page-container {
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-header {
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  margin: 0;
+
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  color: var(
+    --app-text-primary
+  );
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

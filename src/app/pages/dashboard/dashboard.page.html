@@ -1,0 +1,160 @@
+<ion-content fullscreen>
+
+  <div class="top-bar">
+
+    <div class="brand-section">
+
+      <div class="avatar">
+        <ion-icon
+          name="person-circle-outline"
+        ></ion-icon>
+      </div>
+
+      <div>
+
+        <span class="welcome">
+          Bienvenido
+        </span>
+
+        <h1>
+          SmartBudget
+        </h1>
+
+      </div>
+
+    </div>
+
+    <div class="currency-chip">
+      BOB/USD
+    </div>
+
+  </div>
+
+  <div class="dashboard">
+
+    <app-balance-card
+      class="hero-card"
+      title="BALANCE TOTAL"
+      currency="Bs."
+      [amount]="availableBalance()"
+      [income]="totalIncome()"
+      [expenses]="totalExpenses()"
+    />
+
+    <section class="actions-section">
+
+      <button
+        class="action-card"
+        (click)="addIncome()"
+      >
+        <div class="action-icon success">
+          <ion-icon
+            name="arrow-down-outline"
+          ></ion-icon>
+        </div>
+
+        <span>Ingreso</span>
+      </button>
+
+      <button
+        class="action-card"
+        (click)="addExpense()"
+      >
+        <div class="action-icon danger">
+          <ion-icon
+            name="arrow-up-outline"
+          ></ion-icon>
+        </div>
+
+        <span>Gasto</span>
+      </button>
+
+      <button
+        class="action-card"
+        (click)="addDebt()"
+      >
+        <div class="action-icon warning">
+          <ion-icon
+            name="card-outline"
+          ></ion-icon>
+        </div>
+
+        <span>Deuda</span>
+      </button>
+
+      <button
+        class="action-card"
+        (click)="addSaving()"
+      >
+        <div class="action-icon primary">
+          <ion-icon
+            name="wallet-outline"
+          ></ion-icon>
+        </div>
+
+        <span>Ahorro</span>
+      </button>
+
+    </section>
+
+    <app-financial-summary
+      currency="Bs."
+      [totalIncome]="totalIncome()"
+      [totalExpenses]="totalExpenses()"
+      [totalSavings]="totalSavings()"
+      [totalDebt]="totalDebt()"
+    />
+
+    <app-upcoming-payments
+      currency="Bs."
+      [payments]="upcomingPayments()"
+      (paymentSelected)="openPayment($event)"
+    />
+
+  </div>
+
+</ion-content>
+
+<div class="bottom-nav">
+
+  <button
+    class="nav-item active"
+    routerLink="/dashboard"
+  >
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/movements"
+  >
+    <ion-icon name="swap-horizontal-outline"></ion-icon>
+    <span>Movimientos</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/commitments"
+  >
+    <ion-icon name="card-outline"></ion-icon>
+    <span>Deudas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/savings"
+  >
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Metas</span>
+  </button>
+
+  <button
+    class="nav-item"
+    routerLink="/settings"
+  >
+    <ion-icon name="settings-outline"></ion-icon>
+    <span>Ajustes</span>
+  </button>
+
+</div>

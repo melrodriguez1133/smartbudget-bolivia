@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.page-title {
+  margin-bottom: 24px;
+}
+
+.page-title.centered {
+  text-align: center;
+}
+
+.page-title h1 {
+  margin: 0;
+
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+
+  color: #0f172a;
+}
+
+.page-title p {
+  margin: 8px 0 0;
+
+  font-size: 0.95rem;
+  line-height: 1.6;
+
+  color: #64748b;
+}

@@ -1,0 +1,38 @@
+<div class="empty-state">
+
+  <div class="icon-container">
+
+    <ion-icon
+      [name]="icon()"
+    >
+    </ion-icon>
+
+  </div>
+
+  <h2>
+    {{ title() }}
+  </h2>
+
+  <p>
+    {{ message() }}
+  </p>
+
+  @if(showAction()) {
+
+  <ion-button
+    (click)="onAction()"
+  >
+
+    <ion-icon
+      slot="start"
+      name="add-outline"
+    >
+    </ion-icon>
+
+    {{ buttonText() }}
+
+  </ion-button>
+
+  }
+
+</div>

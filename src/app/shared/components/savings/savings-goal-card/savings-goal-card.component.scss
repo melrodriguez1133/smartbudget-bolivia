@@ -1,0 +1,154 @@
+:host {
+  display: block;
+}
+
+.goal-card {
+  margin: 0;
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.icon-container {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
+  background: #dbeafe;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-container ion-icon {
+  font-size: 28px;
+  color: #2563eb;
+}
+
+.goal-info {
+  flex: 1;
+}
+
+.goal-info h3 {
+  margin: 0;
+
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.goal-info span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.amount-section {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.amount-section span {
+  display: block;
+
+  color: #64748b;
+  font-size: 0.8rem;
+
+  margin-bottom: 4px;
+}
+
+.amount-section strong {
+  color: #0f172a;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.progress-section {
+  margin-bottom: 18px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.progress-header span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.progress-header strong {
+  color: #2563eb;
+}
+
+.progress-track {
+  height: 10px;
+
+  border-radius: 999px;
+
+  background: #e2e8f0;
+
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #2563eb
+  );
+}
+
+.remaining {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.remaining span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.remaining strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions ion-button {
+  flex: 1;
+
+  --border-radius: 14px;
+}

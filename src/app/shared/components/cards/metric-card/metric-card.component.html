@@ -1,0 +1,59 @@
+<ion-card
+  class="metric-card"
+  [class.primary]="variant() === 'primary'"
+  [class.success]="variant() === 'success'"
+  [class.warning]="variant() === 'warning'"
+  [class.danger]="variant() === 'danger'"
+>
+
+  <ion-card-content>
+
+    <div class="card-header">
+
+      <div>
+
+        <span class="metric-label">
+          {{ title() }}
+        </span>
+
+        <h3 class="metric-value">
+          {{ formattedValue() }}
+        </h3>
+
+      </div>
+
+      <div class="metric-icon">
+
+        <ion-icon
+          [name]="icon()"
+        >
+        </ion-icon>
+
+      </div>
+
+    </div>
+
+    @if (percentage() !== null) {
+
+    <div class="metric-footer">
+
+      <div class="progress-track">
+
+        <div
+          class="progress-fill"
+          [style.width.%]="percentage()"
+        ></div>
+
+      </div>
+
+      <span class="progress-text">
+        {{ percentage() }}%
+      </span>
+
+    </div>
+
+    }
+
+  </ion-card-content>
+
+</ion-card>

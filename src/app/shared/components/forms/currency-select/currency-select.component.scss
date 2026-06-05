@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.currency-select {
+  width: 100%;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
+}
+
+ion-label {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+ion-select {
+  width: 100%;
+
+  --border-radius: 16px;
+
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  margin-top: 6px;
+  margin-left: 4px;
+}

@@ -1,0 +1,160 @@
+:host {
+  display: block;
+}
+
+.payments-card {
+  margin: 0;
+  border-radius: 28px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  margin: 0;
+
+  font-size: 1.3rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.section-header span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.payment-item {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 14px 0;
+
+  cursor: pointer;
+}
+
+.payment-item:not(:last-child) {
+  border-bottom:
+    1px solid #eef2f7;
+}
+
+.payment-icon {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-icon ion-icon {
+  font-size: 24px;
+}
+
+.payment-icon.primary {
+  background: #dbeafe;
+}
+
+.payment-icon.primary ion-icon {
+  color: #2563eb;
+}
+
+.payment-icon.warning {
+  background: #fef3c7;
+}
+
+.payment-icon.warning ion-icon {
+  color: #d97706;
+}
+
+.payment-icon.danger {
+  background: #fee2e2;
+}
+
+.payment-icon.danger ion-icon {
+  color: #dc2626;
+}
+
+.payment-info {
+  flex: 1;
+}
+
+.payment-info h3 {
+  margin: 0;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.payment-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 6px;
+}
+
+.payment-meta span {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.payment-amount {
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+ion-badge.primary {
+  --background: #dbeafe;
+  --color: #2563eb;
+}
+
+ion-badge.warning {
+  --background: #fef3c7;
+  --color: #d97706;
+}
+
+ion-badge.danger {
+  --background: #fee2e2;
+  --color: #dc2626;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 24px;
+}
+
+.empty-state ion-icon {
+  font-size: 42px;
+  color: #22c55e;
+}
+
+.empty-state p {
+  margin-top: 12px;
+  color: #64748b;
+}

@@ -1,0 +1,119 @@
+<div
+  class="debt-item"
+  (click)="onSelect()"
+>
+
+  <div
+    class="icon-container"
+    [class]="status()"
+  >
+
+    <ion-icon
+      name="card-outline"
+    >
+    </ion-icon>
+
+  </div>
+
+  <div class="content">
+
+    <div class="header">
+
+      <h3>
+        {{ debt().creditor }}
+      </h3>
+
+      @if(status() === 'paid') {
+
+      <ion-badge
+        class="paid"
+      >
+        Pagada
+      </ion-badge>
+
+      }
+
+      @if(status() === 'active') {
+
+      <ion-badge
+        class="active"
+      >
+        Activa
+      </ion-badge>
+
+      }
+
+      @if(status() === 'pending') {
+
+      <ion-badge
+        class="pending"
+      >
+        Pendiente
+      </ion-badge>
+
+      }
+
+    </div>
+
+    <p>
+      {{ debt().description }}
+    </p>
+
+    <div class="amounts">
+
+      <span>
+        Pendiente:
+        <strong>
+          {{ currency() }}
+          {{
+            debt().pendingAmount
+            | number:'1.0-0'
+          }}
+        </strong>
+      </span>
+
+      <span>
+        Total:
+        <strong>
+          {{ currency() }}
+          {{
+            debt().originalAmount
+            | number:'1.0-0'
+          }}
+        </strong>
+      </span>
+
+    </div>
+
+    <div class="progress-track">
+
+      <div
+        class="progress-fill"
+        [style.width.%]="
+          progress()
+        "
+      ></div>
+
+    </div>
+
+    <div class="progress-footer">
+
+      <span>
+        {{
+          progress()
+        }}% pagado
+      </span>
+
+      <span>
+        {{ currency() }}
+        {{
+          paidAmount()
+          | number:'1.0-0'
+        }}
+      </span>
+
+    </div>
+
+  </div>
+
+</div>

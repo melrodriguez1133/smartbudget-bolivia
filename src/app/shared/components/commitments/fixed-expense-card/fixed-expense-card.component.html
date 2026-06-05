@@ -1,0 +1,69 @@
+<ion-card class="expense-card">
+
+  <ion-card-content>
+
+    <div class="card-header">
+
+      <div class="icon-container">
+
+        <ion-icon
+          name="wallet-outline"
+        ></ion-icon>
+
+      </div>
+
+      <div class="expense-info">
+
+        <h3>
+          {{
+            fixedExpense().description
+          }}
+        </h3>
+
+        <span>
+          Pago recurrente mensual
+        </span>
+
+      </div>
+
+      <ion-badge
+        [class]="statusClass()"
+      >
+        {{ dueStatus() }}
+      </ion-badge>
+
+    </div>
+
+    <div class="expense-body">
+
+      <div class="amount">
+
+        <span>Monto</span>
+
+        <strong>
+          {{ currency() }}
+          {{
+            fixedExpense().amount
+            | number:'1.2-2'
+          }}
+        </strong>
+
+      </div>
+
+      <div class="due-date">
+
+        <span>
+          Día de pago
+        </span>
+
+        <strong>
+          {{ fixedExpense().dueDay }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

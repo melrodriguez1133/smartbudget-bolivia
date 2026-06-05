@@ -1,0 +1,157 @@
+:host {
+  display: block;
+}
+
+.debt-item {
+  display: flex;
+  gap: 14px;
+
+  background: white;
+
+  padding: 18px;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.05);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.debt-item:active {
+  transform: scale(0.98);
+}
+
+.icon-container {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.icon-container ion-icon {
+  font-size: 24px;
+}
+
+.icon-container.pending {
+  background: #fee2e2;
+}
+
+.icon-container.pending ion-icon {
+  color: #dc2626;
+}
+
+.icon-container.active {
+  background: #fef3c7;
+}
+
+.icon-container.active ion-icon {
+  color: #d97706;
+}
+
+.icon-container.paid {
+  background: #dcfce7;
+}
+
+.icon-container.paid ion-icon {
+  color: #16a34a;
+}
+
+.content {
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.header h3 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.content p {
+  margin: 6px 0 12px;
+
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.amounts {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  font-size: 0.8rem;
+
+  color: #64748b;
+}
+
+.amounts strong {
+  color: #0f172a;
+}
+
+.progress-track {
+  height: 8px;
+
+  border-radius: 999px;
+
+  background: #e2e8f0;
+
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+
+  background: #16a34a;
+
+  border-radius: 999px;
+}
+
+.progress-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 8px;
+
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+ion-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+ion-badge.pending {
+  --background: #fee2e2;
+  --color: #dc2626;
+}
+
+ion-badge.active {
+  --background: #fef3c7;
+  --color: #d97706;
+}
+
+ion-badge.paid {
+  --background: #dcfce7;
+  --color: #16a34a;
+}
