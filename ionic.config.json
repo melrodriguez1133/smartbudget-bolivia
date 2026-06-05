@@ -1,0 +1,7 @@
+{
+  "name": "smartbudget-bolivia",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
