@@ -25,7 +25,7 @@ import {
 import { addIcons } from 'ionicons';
 import { person, personCircleOutline, arrowDownOutline, arrowUpOutline, cardOutline, walletOutline, homeOutline, swapHorizontalOutline, settingsOutline } from 'ionicons/icons';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -40,6 +40,7 @@ import { RouterLink } from '@angular/router';
     FinancialSummaryComponent,
     QuickActionsComponent,
     UpcomingPaymentsComponent,
+    BottomNavigationComponent
   ],
   templateUrl:
     './dashboard.page.html',

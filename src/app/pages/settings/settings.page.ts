@@ -14,7 +14,7 @@ import { CurrencySettingsComponent } from '../../shared/components/settings/curr
 
 import { Currency } from '../../../models/currency.type';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 @Component({
   selector: 'app-settings',
   standalone: true,
@@ -25,6 +25,7 @@ import { RouterLink } from '@angular/router';
     AppPageTitleComponent,
     ProfileSettingsComponent,
     CurrencySettingsComponent,
+    BottomNavigationComponent,
   ],
   templateUrl:
     './settings.page.html',

@@ -15,7 +15,7 @@ import { Debt } from '../../../models/debt.interface';
 import { FixedExpense } from '../../../models/fixed-expense.interface';
 import { Installment } from '../../../models/installment.interface';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 @Component({
   selector: 'app-commitments',
   standalone: true,
@@ -30,6 +30,7 @@ import { RouterLink } from '@angular/router';
     InstallmentCardComponent,
     CommitmentItemComponent,
     AppEmptyStateComponent,
+    BottomNavigationComponent,
   ],
   templateUrl: './commitments.page.html',
   styleUrls: ['./commitments.page.scss'],

@@ -7,15 +7,17 @@
       <div>
 
         <span class="label">
-          Resumen de Deudas
+          DEUDA TOTAL PENDIENTE
         </span>
 
         <h2>
-          {{ currency() }}
           {{
             pendingDebt()
             | number:'1.0-0'
           }}
+          <small>
+            {{ currency() }}
+          </small>
         </h2>
 
       </div>
@@ -23,88 +25,36 @@
       <div class="icon-wrapper">
 
         <ion-icon
-          name="card-outline"
-        >
-        </ion-icon>
+          name="alert-circle-outline"
+        ></ion-icon>
 
       </div>
 
     </div>
 
-    <div class="stats-grid">
+    <div class="monthly-change">
 
-      <div class="stat-item">
+      <ion-icon
+        name="trending-down-outline"
+      ></ion-icon>
 
-        <div class="stat-icon paid">
-
-          <ion-icon
-            name="checkmark-circle-outline"
-          >
-          </ion-icon>
-
-        </div>
-
-        <div>
-
-          <span>
-            Pagado
-          </span>
-
-          <strong>
-            {{ currency() }}
-            {{
-              paidDebt()
-              | number:'1.0-0'
-            }}
-          </strong>
-
-        </div>
-
-      </div>
-
-      <div class="stat-item">
-
-        <div class="stat-icon pending">
-
-          <ion-icon
-            name="alert-circle-outline"
-          >
-          </ion-icon>
-
-        </div>
-
-        <div>
-
-          <span>
-            Pendiente
-          </span>
-
-          <strong>
-            {{ currency() }}
-            {{
-              pendingDebt()
-              | number:'1.0-0'
-            }}
-          </strong>
-
-        </div>
-
-      </div>
+      <span>
+        -{{ currency() }}
+        1,200 este mes
+      </span>
 
     </div>
 
-    <div class="progress-section">
+    <div class="progress-card">
 
       <div class="progress-header">
 
         <span>
-          Progreso de pago
+          Progreso Global
         </span>
 
         <strong>
-          {{
-            progressPercentage()
-          }}%
+          {{ progressPercentage() }}%
         </strong>
 
       </div>

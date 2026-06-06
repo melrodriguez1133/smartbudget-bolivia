@@ -22,7 +22,7 @@ import { GoalItemComponent } from '../../shared/components/financial/goal-item/g
 import { SavingsGoal } from '../../../models/savings-goal.interface';
 import { SavingsContribution } from '../../../models/savings-contribution.interface';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 @Component({
   selector: 'app-savings',
   standalone: true,
@@ -36,6 +36,7 @@ import { RouterLink } from '@angular/router';
     GoalProgressComponent,
     GoalItemComponent,
     SavingsContributionFormComponent,
+    BottomNavigationComponent,
   ],
   templateUrl:
     './savings.page.html',

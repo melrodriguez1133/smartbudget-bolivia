@@ -1,19 +1,19 @@
 .summary-card {
   margin: 0;
 
-  border-radius: 28px;
+  border-radius: 24px;
 
-  background: linear-gradient(
-    135deg,
-    #111827,
-    #1f2937
-  );
+  background: #ffffff;
 
-  color: white;
+  border: 1px solid #dbeafe;
 
   box-shadow:
-    0 20px 40px
-    rgba(15, 23, 42, 0.15);
+    0 8px 20px
+    rgba(15, 23, 42, 0.05);
+}
+
+ion-card-content {
+  padding: 24px;
 }
 
 .header {
@@ -25,32 +25,46 @@
 .label {
   display: block;
 
-  font-size: 0.85rem;
+  font-size: .8rem;
 
-  opacity: 0.8;
+  font-weight: 700;
 
-  margin-bottom: 8px;
+  letter-spacing: 1px;
+
+  color: #64748b;
+
+  margin-bottom: 12px;
 }
 
 .header h2 {
   margin: 0;
 
-  font-size: 2rem;
+  font-size: 3rem;
+
   font-weight: 800;
+
+  line-height: 1;
+
+  color: #0f172a;
+}
+
+.header h2 small {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 1.6rem;
+
+  color: #0f172a;
 }
 
 .icon-wrapper {
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
 
-  border-radius: 18px;
+  border-radius: 14px;
 
-  background: rgba(
-    255,
-    255,
-    255,
-    0.1
-  );
+  background: #fef2f2;
 
   display: flex;
   align-items: center;
@@ -58,129 +72,71 @@
 }
 
 .icon-wrapper ion-icon {
-  font-size: 28px;
-  color: white;
+  font-size: 22px;
+  color: #dc2626;
 }
 
-.stats-grid {
-  margin-top: 24px;
+.monthly-change {
+  margin-top: 16px;
 
-  display: grid;
-  grid-template-columns:
-    repeat(2, 1fr);
-
-  gap: 14px;
-}
-
-.stat-item {
   display: flex;
   align-items: center;
-  gap: 10px;
 
-  background: rgba(
-    255,
-    255,
-    255,
-    0.08
-  );
+  gap: 6px;
 
-  padding: 12px;
+  color: #16a34a;
+
+  font-size: .95rem;
+}
+
+.progress-card {
+  margin-top: 18px;
+
+  background: #f8fafc;
+
+  border: 1px solid #dbeafe;
 
   border-radius: 16px;
-}
 
-.stat-item span {
-  display: block;
-
-  font-size: 0.75rem;
-
-  opacity: 0.75;
-}
-
-.stat-item strong {
-  display: block;
-
-  margin-top: 4px;
-
-  font-size: 0.95rem;
-}
-
-.stat-icon {
-  width: 42px;
-  height: 42px;
-
-  border-radius: 12px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.stat-icon ion-icon {
-  font-size: 20px;
-}
-
-.stat-icon.paid {
-  background: rgba(
-    34,
-    197,
-    94,
-    0.15
-  );
-}
-
-.stat-icon.paid ion-icon {
-  color: #4ade80;
-}
-
-.stat-icon.pending {
-  background: rgba(
-    239,
-    68,
-    68,
-    0.15
-  );
-}
-
-.stat-icon.pending ion-icon {
-  color: #f87171;
-}
-
-.progress-section {
-  margin-top: 24px;
+  padding: 16px;
 }
 
 .progress-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .progress-header span {
-  font-size: 0.85rem;
-  opacity: 0.8;
+  color: #64748b;
+
+  font-size: .85rem;
+
+  font-weight: 600;
+}
+
+.progress-header strong {
+  color: #0f172a;
+
+  font-size: 1rem;
 }
 
 .progress-track {
-  height: 10px;
+  height: 8px;
 
   border-radius: 999px;
 
-  overflow: hidden;
+  background: #dbeafe;
 
-  background: rgba(
-    255,
-    255,
-    255,
-    0.12
-  );
+  overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
 
-  background: #22c55e;
+  background: #1e293b;
 
   border-radius: 999px;
 }

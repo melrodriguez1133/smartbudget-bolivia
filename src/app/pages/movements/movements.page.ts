@@ -26,7 +26,7 @@ import {
   Transaction
 } from '../../shared/components/financial/transaction-item/transaction-item.component';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 
 @Component({
   selector: 'app-movements',
@@ -42,6 +42,7 @@ import { RouterLink } from '@angular/router';
     MetricCardComponent,
     TransactionItemComponent,
     AppEmptyStateComponent,
+    BottomNavigationComponent,
   ],
   templateUrl:
     './movements.page.html',

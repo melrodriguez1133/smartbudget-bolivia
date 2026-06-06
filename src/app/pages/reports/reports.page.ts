@@ -30,7 +30,7 @@ import {
 
 import { FinancialSummaryComponent } from '../../shared/components/dashboard/financial-summary/financial-summary.component';
 import { RouterLink } from '@angular/router';
-
+import { BottomNavigationComponent } from '../../shared/components/bottom-navigation/bottom-navigation.component';
 @Component({
   selector: 'app-reports',
   standalone: true,
@@ -43,6 +43,7 @@ import { RouterLink } from '@angular/router';
     CategoryChartComponent,
     MonthlyChartComponent,
     FinancialSummaryComponent,
+    BottomNavigationComponent,
   ],
   templateUrl:
     './reports.page.html',

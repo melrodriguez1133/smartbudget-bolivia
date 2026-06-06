@@ -16,8 +16,7 @@ import { addIcons } from 'ionicons';
 import {
   cardOutline,
   alertCircleOutline,
-  checkmarkCircleOutline,
-} from 'ionicons/icons';
+  checkmarkCircleOutline, trendingDownOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-debt-summary-card',
@@ -70,10 +69,6 @@ export class DebtSummaryCardComponent {
     );
 
   constructor() {
-    addIcons({
-      cardOutline,
-      alertCircleOutline,
-      checkmarkCircleOutline,
-    });
+    addIcons({alertCircleOutline,trendingDownOutline,cardOutline,checkmarkCircleOutline,});
   }
 }

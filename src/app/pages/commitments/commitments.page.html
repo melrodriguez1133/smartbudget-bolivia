@@ -1,15 +1,18 @@
-<app-header
-  title="Compromisos"
-/>
-
-<ion-content>
+<ion-content fullscreen>
 
   <div class="page-container">
 
-    <app-page-title
-      title="Compromisos"
-      subtitle="Gestiona gastos fijos, cuotas y deudas"
-    />
+    <div class="page-header">
+
+      <h1>
+        Gestión de Deudas
+      </h1>
+
+      <p>
+        Monitorea tus compromisos financieros y planifica tus pagos.
+      </p>
+
+    </div>
 
     <app-debt-summary-card
       currency="Bs."
@@ -20,7 +23,7 @@
     <section>
 
       <div class="section-header">
-        <h2>Deudas</h2>
+        <h2>Préstamos Activos</h2>
       </div>
 
       @if(debts().length > 0) {
@@ -63,9 +66,9 @@
           track expense.id
         ) {
 
-         <app-fixed-expense-card
-  [fixedExpense]="expense"
-/>
+          <app-fixed-expense-card
+            [fixedExpense]="expense"
+          />
 
         }
 
@@ -84,7 +87,7 @@
     <section>
 
       <div class="section-header">
-        <h2>Cuotas</h2>
+        <h2>Cuotas Activas</h2>
       </div>
 
       @if(installments().length > 0) {
@@ -116,46 +119,4 @@
 
 </ion-content>
 
-<div class="bottom-nav">
-
-  <button
-    class="nav-item active"
-    routerLink="/dashboard"
-  >
-    <ion-icon name="home-outline"></ion-icon>
-    <span>Inicio</span>
-  </button>
-
-  <button
-    class="nav-item"
-    routerLink="/movements"
-  >
-    <ion-icon name="swap-horizontal-outline"></ion-icon>
-    <span>Movimientos</span>
-  </button>
-
-  <button
-    class="nav-item"
-    routerLink="/commitments"
-  >
-    <ion-icon name="card-outline"></ion-icon>
-    <span>Deudas</span>
-  </button>
-
-  <button
-    class="nav-item"
-    routerLink="/savings"
-  >
-    <ion-icon name="wallet-outline"></ion-icon>
-    <span>Metas</span>
-  </button>
-
-  <button
-    class="nav-item"
-    routerLink="/settings"
-  >
-    <ion-icon name="settings-outline"></ion-icon>
-    <span>Ajustes</span>
-  </button>
-
-</div>
+<app-bottom-navigation />
